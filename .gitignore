@@ -1,0 +1,25 @@
+# Ignore everything, then allow explicitly.
+# A new top-level file or folder MUST be whitelisted here or git will silently skip it.
+/*
+
+!/.gitignore
+!/.env.example
+!/README.md
+!/package.json
+!/pnpm-lock.yaml
+!/svelte.config.js
+!/tsconfig.json
+!/uno.config.ts
+!/vite.config.ts
+!/wrangler.jsonc
+!/scripts/
+!/src/
+!/static/
+
+# Never tracked, whatever the rules above allow.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.DS_Store

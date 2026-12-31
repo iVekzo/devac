@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lzc-website",
+  "compatibility_date": "2026-08-22",
+  // Runs before the deploy, so `wrangler deploy` is self-contained on CI.
+  "build": {
+    "command": "pnpm build"
+  },
+  // Assets-only Worker: every route is prerendered, so no server script is needed.
+  // Unknown paths get build/404.html, the SvelteKit shell that renders the error page.
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  }
+}
